@@ -224,13 +224,20 @@ class CoolUtil
 
 	public static function cameraCenter(obj:FlxObject, cam:FlxCamera, axes:FlxAxes = XY) {
 		switch(axes) {
-			case XY:
+			case XY | NONE:
 				obj.setPosition((cam.width - obj.width) / 2, (cam.height - obj.height) / 2);
 			case X:
 				obj.x = (cam.width - obj.width) / 2;
 			case Y:
 				obj.y = (cam.height - obj.height) / 2;
 		}
+	}
+
+	/**
+	 * Gets the macro class created by hscript-improved for an abstract / enum
+	 */
+	 public static inline function getMacroAbstractClass(className:String) {
+		return Type.resolveClass('${className}_HSC');
 	}
 
 	public static function loadWeek(weekData:WeekData, difficulty:String = "normal") {
